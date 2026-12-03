@@ -2,14 +2,14 @@ import { useState, useEffect } from "react";
 
 function LessonReader({ pages }) {
   const [index, setIndex] = useState(0);
-    const [completedIds, setCompletedIds] = useState(
+  const [completedIds, setCompletedIds] = useState(
     () => JSON.parse(localStorage.getItem("completedIds")) || []
   );
 
   useEffect(() => {
     localStorage.setItem("completedIds", JSON.stringify(completedIds));
   }, [completedIds]);
-
+  
   const page = pages[index];
   const isCourseComplete = completedIds.length === pages.length;
 
